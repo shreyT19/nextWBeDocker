@@ -56,7 +56,9 @@ export async function PUT(
     console.log(`Update data for user ${params.id}:`, body);
 
     const userIndex = users.findIndex((u) => u.id === params.id);
-    console.log(`Looking for user with ID: ${params.id}, found at index: ${userIndex}`);
+    console.log(
+      `Looking for user with ID: ${params.id}, found at index: ${userIndex}`
+    );
 
     if (userIndex === -1) {
       console.log(`User with ID ${params.id} not found for update`);
@@ -83,7 +85,12 @@ export async function PUT(
     // Update user
     const oldUser = users[userIndex];
     users[userIndex] = { ...users[userIndex], ...body };
-    console.log(`User ${params.id} updated from:`, oldUser, "to:", users[userIndex]);
+    console.log(
+      `User ${params.id} updated from:`,
+      oldUser,
+      "to:",
+      users[userIndex]
+    );
 
     return NextResponse.json({
       success: true,
@@ -106,7 +113,9 @@ export async function DELETE(
   console.log(`DELETE /api/users/${params.id} - Deleting user`);
   try {
     const userIndex = users.findIndex((u) => u.id === params.id);
-    console.log(`Looking for user with ID: ${params.id}, found at index: ${userIndex}`);
+    console.log(
+      `Looking for user with ID: ${params.id}, found at index: ${userIndex}`
+    );
 
     if (userIndex === -1) {
       console.log(`User with ID ${params.id} not found for deletion`);
@@ -118,7 +127,9 @@ export async function DELETE(
 
     // Remove user
     const deletedUser = users.splice(userIndex, 1)[0];
-    console.log(`User deleted successfully: ${deletedUser.name} (${deletedUser.email})`);
+    console.log(
+      `User deleted successfully: ${deletedUser.name} (${deletedUser.email})`
+    );
     console.log(`Remaining users count: ${users.length}`);
 
     return NextResponse.json({
