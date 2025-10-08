@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 // In-memory storage for demo purposes
 // In a real app, this would be a database
-let users: User[] = [
+const users: User[] = [
   { id: "1", name: "John Doe", email: "john@example.com", age: 30 },
   { id: "2", name: "Jane Smith", email: "jane@example.com", age: 25 },
 ];
@@ -16,15 +16,17 @@ interface User {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  console.log(`GET /api/users/${params.id} - Fetching user by ID`);
+  console.log("GET /api/users/[id] - Fetching user by ID");
   try {
-    const user = users.find((u) => u.id === params.id);
-    console.log(`Looking for user with ID: ${params.id}`);
+    const { id } = await params;
+    console.log(`Looking for user with ID: ${id}`);
+
+    const user = users.find((u) => u.id === id);
 
     if (!user) {
-      console.log(`User with ID ${params.id} not found`);
+      console.log(`User with ID ${id} not found`);
       return NextResponse.json(
         { success: false, error: "User not found" },
         { status: 404 }
@@ -38,7 +40,8 @@ export async function GET(
       message: "User retrieved successfully",
     });
   } catch (error) {
-    console.error(`Error fetching user ${params.id}:`, error);
+    const { id } = await params;
+    console.error(`Error fetching user ${id}:`, error);
     return NextResponse.json(
       { success: false, error: "Failed to fetch user" },
       { status: 500 }
@@ -48,20 +51,21 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  console.log(`PUT /api/users/${params.id} - Updating user`);
+  console.log("PUT /api/users/[id] - Updating user");
   try {
+    const { id } = await params;
     const body: Partial<User> = await request.json();
-    console.log(`Update data for user ${params.id}:`, body);
+    console.log(`Update data for user ${id}:`, body);
 
-    const userIndex = users.findIndex((u) => u.id === params.id);
+    const userIndex = users.findIndex((u) => u.id === id);
     console.log(
-      `Looking for user with ID: ${params.id}, found at index: ${userIndex}`
+      `Looking for user with ID: ${id}, found at index: ${userIndex}`
     );
 
     if (userIndex === -1) {
-      console.log(`User with ID ${params.id} not found for update`);
+      console.log(`User with ID ${id} not found for update`);
       return NextResponse.json(
         { success: false, error: "User not found" },
         { status: 404 }
@@ -71,7 +75,7 @@ export async function PUT(
     // Check if email already exists (excluding current user)
     if (body.email) {
       const existingUser = users.find(
-        (user) => user.email === body.email && user.id !== params.id
+        (user) => user.email === body.email && user.id !== id
       );
       if (existingUser) {
         console.log(`Email ${body.email} already exists, cannot update`);
@@ -85,12 +89,7 @@ export async function PUT(
     // Update user
     const oldUser = users[userIndex];
     users[userIndex] = { ...users[userIndex], ...body };
-    console.log(
-      `User ${params.id} updated from:`,
-      oldUser,
-      "to:",
-      users[userIndex]
-    );
+    console.log(`User ${id} updated from:`, oldUser, "to:", users[userIndex]);
 
     return NextResponse.json({
       success: true,
@@ -98,7 +97,8 @@ export async function PUT(
       message: "User updated successfully",
     });
   } catch (error) {
-    console.error(`Error updating user ${params.id}:`, error);
+    const { id } = await params;
+    console.error(`Error updating user ${id}:`, error);
     return NextResponse.json(
       { success: false, error: "Failed to update user" },
       { status: 500 }
@@ -108,17 +108,18 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  console.log(`DELETE /api/users/${params.id} - Deleting user`);
+  console.log("DELETE /api/users/[id] - Deleting user");
   try {
-    const userIndex = users.findIndex((u) => u.id === params.id);
+    const { id } = await params;
+    const userIndex = users.findIndex((u) => u.id === id);
     console.log(
-      `Looking for user with ID: ${params.id}, found at index: ${userIndex}`
+      `Looking for user with ID: ${id}, found at index: ${userIndex}`
     );
 
     if (userIndex === -1) {
-      console.log(`User with ID ${params.id} not found for deletion`);
+      console.log(`User with ID ${id} not found for deletion`);
       return NextResponse.json(
         { success: false, error: "User not found" },
         { status: 404 }
@@ -138,7 +139,8 @@ export async function DELETE(
       message: "User deleted successfully",
     });
   } catch (error) {
-    console.error(`Error deleting user ${params.id}:`, error);
+    const { id } = await params;
+    console.error(`Error deleting user ${id}:`, error);
     return NextResponse.json(
       { success: false, error: "Failed to delete user" },
       { status: 500 }

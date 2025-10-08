@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 // In-memory storage for demo purposes
 // In a real app, this would be a database
-let users: User[] = [
+const users: User[] = [
   { id: "1", name: "John Doe", email: "john@example.com", age: 30 },
   { id: "2", name: "Jane Smith", email: "jane@example.com", age: 25 },
 ];

@@ -25,7 +25,10 @@ export default function UsersPage() {
     const fetchUsers = async () => {
         try {
             const response = await fetch('/api/users');
-            const data = await response.json();
+            const data: {
+                success: boolean,
+                data: User[]
+            } = await response.json();
             if (data.success) {
                 setUsers(data.data);
             }
@@ -62,7 +65,10 @@ export default function UsersPage() {
                 body: JSON.stringify(userData),
             });
 
-            const data = await response.json();
+            const data: {
+                success: boolean,
+                error?: Error
+            } = await response.json();
 
             if (data.success) {
                 setFormData({ name: '', email: '', age: '' });
@@ -87,7 +93,10 @@ export default function UsersPage() {
                 method: 'DELETE',
             });
 
-            const data = await response.json();
+            const data: {
+                success: boolean,
+                error?: Error
+            } = await response.json();
 
             if (data.success) {
                 fetchUsers();
