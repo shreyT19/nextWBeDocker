@@ -40,7 +40,7 @@ export default function Home() {
       <main className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-8">
-            Welcome to Next.js Full-Stack App
+            Welcome to Next.js Full-Stack App - Dockerised App
           </h1>
           <p className="text-xl text-gray-600 mb-12">
             A simple user management system with Next.js frontend and backend API routes.
